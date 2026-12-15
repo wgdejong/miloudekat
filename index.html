@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Milou de kat</title>
+<meta name="description" content="Dit is Milou, een donkergrijze, langharige Siberische kat. Speel ook haar eigen spel.">
+<meta name="theme-color" content="#8ecbf0">
+<meta property="og:title" content="Milou de kat">
+<meta property="og:description" content="Een Siberische kat met een eigen spel.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://www.miloudekat.nl/">
+<meta property="og:image" content="https://www.miloudekat.nl/assets/delen.png">
+<link rel="icon" type="image/png" href="assets/icoon.png">
+<link rel="apple-touch-icon" href="assets/icoon.png">
+<link rel="stylesheet" href="assets/stijl.css">
+</head>
+<body>
+
+<header class="lucht">
+  <div class="zon" aria-hidden="true"></div>
+  <svg class="wolk w1" viewBox="0 0 200 80" aria-hidden="true"><path d="M30 78a28 28 0 0 1 2-56 44 44 0 0 1 82-6 34 34 0 0 1 48 22 20 20 0 0 1 6 40Z"/></svg>
+  <svg class="wolk w2" viewBox="0 0 200 80" aria-hidden="true"><path d="M30 78a28 28 0 0 1 2-56 44 44 0 0 1 82-6 34 34 0 0 1 48 22 20 20 0 0 1 6 40Z"/></svg>
+
+  <div class="welkom">
+    <h1>Milou</h1>
+    <p>Siberische kat met een eigen spel.</p>
+    <a class="knop" href="https://www.miloudekat.nl/game/">Speel het spel</a>
+  </div>
+
+  <button class="milou" id="milou" type="button" aria-label="Aai Milou">
+    <img src="assets/milou.svg" width="1010" height="670" alt="Cartoon van Milou: een donkergrijze, langharige kat met een lichte kraag, pluimpjes in haar oren en groengrijze ogen">
+    <!-- zelfde viewBox als milou.svg; los, zodat de ogen kunnen bewegen -->
+    <svg class="ogen" viewBox="40 30 1010 670" aria-hidden="true">
+      <g class="oog" id="oogL"><ellipse cx="220" cy="262" rx="33" ry="28.5" fill="#b3bd80"/><g class="pupil"><ellipse cx="220" cy="262" rx="15" ry="22" fill="#141216"/><circle cx="229" cy="252" r="7" fill="#fff"/></g></g>
+      <g class="oog" id="oogR"><ellipse cx="340" cy="262" rx="33" ry="28.5" fill="#b3bd80"/><g class="pupil"><ellipse cx="340" cy="262" rx="15" ry="22" fill="#141216"/><circle cx="349" cy="252" r="7" fill="#fff"/></g></g>
+    </svg>
+    <span class="ballon" id="ballon" role="status"></span>
+  </button>
+  <div class="pannen" aria-hidden="true"></div>
+  <div class="goot" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="muur">
+    <div class="raam">
+      <h2>Wie is Milou?</h2>
+      <p>Milou is een Siberische kat, geboren op 29 juni 2024. Ze heeft een lange, donkergrijze vacht met een lichte kraag.</p>
+      <p class="leeftijd" id="leeftijd" hidden></p>
+    </div>
+  </section>
+
+  <section class="tuin">
+    <svg class="muis" viewBox="0 0 120 50" aria-hidden="true"><path d="M34 38C14 44 12 26 2 32" stroke="#b58b8b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M28 44C26 20 52 10 76 18C92 22 108 32 114 38C114 44 106 45 98 45Z" fill="#8f8f99"/><circle cx="78" cy="17" r="10" fill="#a9a9b3"/><circle cx="78" cy="17" r="5.5" fill="#e8b4b8"/><circle cx="97" cy="31" r="2.8" fill="#17151a"/><circle cx="114" cy="38" r="3" fill="#d98a92"/></svg>
+    <div class="spel">
+      <h2>Speel met Milou</h2>
+      <p>Zorg goed voor haar en haal zo snel mogelijk 1000 punten. Je tijd is je score.</p>
+      <a class="knop" href="https://www.miloudekat.nl/game/">Start het spel</a>
+    </div>
+  </section>
+</main>
+
+<script src="assets/milou.js"></script>
+</body>
+</html>

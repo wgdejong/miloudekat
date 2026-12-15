@@ -1,0 +1,106 @@
+:root {
+  --inkt: #2b2530; --room: #fff8ee; --koraal: #e9806e; --geel: #f2c94c;
+  --lucht: #8ecbf0; --gras: #8fbf6f; --dakpan: #c7674b;
+  --kat: min(100vw, 900px, 92svh);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--gras); color: var(--inkt); overflow-x: hidden;
+  font: 500 1.125rem/1.55 ui-rounded, "SF Pro Rounded", "Segoe UI", Roboto, system-ui, sans-serif;
+}
+h1, h2 { margin: 0; font-weight: 900; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.02em; }
+p { margin: 0; text-wrap: pretty; }
+
+.knop {
+  display: inline-block; padding: .8em 1.5em; border-radius: 999px;
+  background: var(--geel); color: var(--inkt); font-weight: 800; font-size: 1.2rem; text-decoration: none;
+  box-shadow: 0 5px 0 var(--inkt); transition: transform .12s, box-shadow .12s;
+}
+.knop:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--inkt); }
+.knop:active { transform: translateY(5px); box-shadow: 0 0 0 var(--inkt); }
+:focus-visible { outline: 4px solid var(--inkt); outline-offset: 5px; }
+
+/* ---------- het dak ---------- */
+.lucht {
+  position: relative; overflow: hidden; min-height: min(100svh, 44rem);
+  display: flex; flex-direction: column; align-items: center;
+  background: linear-gradient(#6db6ea, var(--lucht) 55%, #d3ecfa);
+}
+.welkom {
+  position: relative; z-index: 2; text-align: center;
+  padding: calc(env(safe-area-inset-top) + clamp(1.5rem, 6svh, 4rem)) 1.25rem 1.5rem;
+}
+h1 {
+  font-size: clamp(5.5rem, 27vw, 10rem); letter-spacing: -.055em; color: var(--room);
+  text-shadow: 0 .045em 0 var(--inkt);
+}
+.welkom p { margin: .9rem 0 1.4rem; font-size: 1.3rem; font-weight: 700; }
+.zon { position: absolute; top: -60px; right: -60px; width: 160px; height: 160px; border-radius: 50%; background: var(--geel); }
+.wolk { position: absolute; overflow: visible; fill: #fff; opacity: .85; animation: drijf 26s ease-in-out infinite alternate; }
+.w1 { width: 170px; top: 36%; left: -50px; }
+.w2 { width: 110px; top: 46%; right: 14%; animation-duration: 34s; animation-direction: alternate-reverse; }
+@keyframes drijf { to { transform: translateX(70px); } }
+
+.milou {
+  position: relative; z-index: 3; width: var(--kat); flex: none; margin-top: auto; margin-bottom: calc(var(--kat) * -.035);
+  padding: 0; border: 0; background: none; cursor: pointer; font: inherit; touch-action: manipulation;
+}
+.milou img { display: block; width: 100%; height: auto; }
+.ogen { position: absolute; inset: 0; width: 100%; height: 100%; }
+.oog { transform-box: fill-box; transform-origin: center; animation: knipper 5.5s infinite; }
+.pupil { transition: transform .12s ease-out; }
+.milou.blij .oog { animation: none; transform: scaleY(.14); transition: transform .12s; }
+@keyframes knipper { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.06); } }
+
+.ballon {
+  position: absolute; left: 47%; top: 8%; padding: .45em .9em; border-radius: 1.3em 1.3em 1.3em .2em;
+  background: var(--room); color: var(--inkt); font-size: clamp(1.1rem, 4vw, 1.7rem); font-weight: 800; white-space: nowrap;
+  transform: scale(0); transform-origin: 0 100%; transition: transform .22s cubic-bezier(.3, 1.5, .5, 1);
+}
+.ballon.toon { transform: scale(1); }
+
+.pannen {
+  position: absolute; z-index: 1; left: 0; right: 0; bottom: 30px; height: 40px;
+  background: radial-gradient(ellipse 38px 40px at 50% 100%, #8f4430 52%, #d87a5c 54% 74%, var(--dakpan) 76% 98%, transparent 100%) center bottom / 76px 40px repeat-x;
+}
+.goot {
+  position: relative; z-index: 2; flex: none; width: 100%; height: 36px;
+  background: linear-gradient(#e3e8ea 0 7px, #aab3b8 7px, #7d868c 75%, #5f676d);
+}
+
+/* ---------- de muur ---------- */
+.muur {
+  padding: clamp(3.5rem, 10vw, 7rem) 1.25rem;
+  background: #a99b86 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cpath d='M0 0H80M0 20H80M20 0V20M60 20V40' stroke='%239b8d79' stroke-width='3'/%3E%3C/svg%3E");
+}
+.raam {
+  max-width: 42rem; margin: auto; padding: clamp(1.75rem, 6vw, 3.5rem);
+  background: var(--room); border: 12px solid #fff; border-bottom-width: 22px; box-shadow: 0 10px 0 #8c7f6c;
+}
+.raam p { margin-top: 1.1rem; font-size: 1.25rem; }
+.raam .leeftijd { font-weight: 800; color: #a8412f; }
+
+/* ---------- de tuin ---------- */
+.tuin { position: relative; overflow: hidden; padding: clamp(5rem, 12vw, 8rem) 1.25rem calc(env(safe-area-inset-bottom) + 5rem); text-align: center;
+  background: repeating-linear-gradient(90deg, #8fbf6f 0 60px, #97c777 60px 120px); }
+.spel { max-width: 36rem; margin: auto; }
+.spel p { margin: 1rem 0 1.8rem; font-size: 1.25rem; }
+.muis { position: absolute; top: 1.6rem; left: -90px; width: 80px; animation: ren 11s linear infinite; }
+@keyframes ren { 0%, 25% { transform: translateX(0); } 80%, 100% { transform: translateX(calc(100vw + 180px)); } }
+
+@media (min-width: 900px) {
+  .lucht { min-height: max(100svh, 600px); }
+  .zon { top: -70px; right: -70px; width: 240px; height: 240px; }
+  .goot { margin-top: auto; }
+  .welkom { align-self: flex-start; text-align: left; padding-left: max(5vw, calc(50vw - 600px)); padding-bottom: 0; }
+  .milou { --kat: min(57vw, 96svh, 940px); position: absolute; right: max(2vw, calc(50vw - 640px)); bottom: 36px; }
+  .w1 { top: 62%; left: 8%; }
+  .w2 { top: 12%; right: 34%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wolk, .oog, .muis { animation: none; }
+  .muis { left: 12%; }
+  .pupil, .ballon, .knop { transition: none; }
+}

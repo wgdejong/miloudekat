@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Milou tekenen</title>
+<!-- Tekent de cartoon van Milou en maakt er een SVG van. Wordt niet live gezet.
+     Gebruik: zie "De tekening aanpassen" in README.md.  ?ogen = met ogen (voor voorbeeld en icoon) -->
+<style>body{margin:0;background:#8ecbf0}</style>
+<body><script>
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const r = (a, b) => a + (b - a) * rnd();
+const n = v => Math.round(v * 10) / 10;
+const D = Math.PI / 180;
+const hex = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+const mix = (a, b, t) => { t = Math.max(0, Math.min(1, t)); const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+const ramp = (stops, t) => { t = Math.max(0, Math.min(.9999, t)) * (stops.length - 1); const i = Math.floor(t); return mix(stops[i], stops[i + 1], t - i); };
+// kleuren afronden, zodat het bestand klein blijft en de tekening cartoonachtig vlak
+const flat = c => '#' + hex(c).map(v => Math.min(255, Math.round(v / 6) * 6).toString(16).padStart(2, '0')).join('');
+
+// één haarlok: breed aan de basis, spits aan de punt, met een bocht
+function lock(x, y, ang, len, w, bend, col) {
+  const a = ang * D, dx = Math.cos(a), dy = Math.sin(a), px = -dy, py = dx;
+  const tx = dx * len + px * bend, ty = dy * len + py * bend;
+  const mx = dx * len * .5 - px * bend * .2, my = dy * len * .5 - py * bend * .2;
+  const f = (p, q) => n(p) + ' ' + n(q);
+  return `<path fill="${flat(col)}" d="M${f(x + px * w, y + py * w)}Q${f(x + mx + px * w * 1.05, y + my + py * w * 1.05)} ${f(x + tx, y + ty)}Q${f(x + mx - px * w * 1.05, y + my - py * w * 1.05)} ${f(x - px * w, y - py * w)}Q${f(x - dx * w, y - dy * w)} ${f(x + px * w, y + py * w)}Z"/>`;
+}
+const cv = document.createElement('canvas').getContext('2d');
+// vult een vorm met lokken; order bepaalt wat bovenop ligt
+function fur(shape, step, order, make) {
+  const p = new Path2D(shape), pts = [];
+  for (let y = 0; y < 800; y += step) for (let x = 0; x < 1100; x += step) {
+    const X = x + r(-.45, .45) * step + (y / step % 2) * step / 2, Y = y + r(-.4, .4) * step;
+    if (cv.isPointInPath(p, X, Y)) pts.push([X, Y]);
+  }
+  pts.sort((a, b) => order(b[0], b[1]) - order(a[0], a[1]));
+  return pts.map(([x, y]) => make(x, y)).join('');
+}
+const path = (d, fill, extra = '') => `<path d="${d}" fill="${fill}" ${extra}/>`;
+
+// ---------- staart ----------
+let tail = '';
+{
+  const P = t => { const q = 1 - t, c = [[800, 520], [985, 520], [1010, 330], [905, 165]]; return [0, 1].map(i => q * q * q * c[0][i] + 3 * q * q * t * c[1][i] + 3 * q * t * t * c[2][i] + t * t * t * c[3][i]); };
+  for (let k = 62; k >= 0; k--) {
+    const t = k / 62, [x, y] = P(t), [x2, y2] = P(Math.min(1.02, t + .02)), [x1, y1] = P(t - .02);
+    const a = Math.atan2(y2 - y1, x2 - x1) / D, w = 20 * (1 - t ** 5) + 42 * Math.pow(Math.sin(Math.PI * Math.min(1, t * .86 + .1)), .8);
+    for (const s of [-1, 1, -.55, .55, 0]) {
+      const o = a + s * (38 - 26 * Math.max(0, t - .75) * 4), b = (a + 90) * D;
+      const col = ramp(['#34313a', '#4a464f', '#6f686d', '#8d8383'], .25 + (s < 0 ? .42 : 0) * Math.abs(s) + (s === 0 ? .12 : 0) + r(-.12, .2));
+      tail += lock(x + Math.cos(b) * s * w * .55, y + Math.sin(b) * s * w * .55, o + r(-7, 7), r(52, 78) + 26 * t ** 8, r(10, 14), s * -12 * (1 - t ** 6), col);
+    }
+  }
+}
+
+// ---------- romp ----------
+const body = 'M330 330 C430 262 560 262 680 290 C800 318 872 400 868 500 C862 560 820 590 760 590 L430 590 C350 570 300 430 330 330Z';
+const bodyFur = fur(body, 25, (x, y) => x + y * .9, (x, y) => {
+  const h = (y - 280) / 370, flank = Math.exp(-((h - .56) ** 2) / .05);
+  const warm = Math.exp(-((x - 455) ** 2) / 9000 - ((y - 350) ** 2) / 6500);
+  let c = ramp(['#3b3841', '#454149', '#5d565c', '#857b7d', '#8c8182', '#5f585e', '#3a363e'], h + r(-.07, .07));
+  c = mix(c, '#a39794', flank * r(0, .35));
+  c = mix(c, '#93694f', warm * r(.5, .85));
+  if (rnd() < .12) c = mix(c, '#2b2830', .5);
+  const a = 12 + h * 72 + (x > 740 ? (x - 740) * .12 : 0);
+  return lock(x, y, a + r(-9, 9), r(48, 70) + h * 16, r(9, 14), r(-13, 6), c);
+});
+
+// ---------- poten ----------
+const paw = (x, y, s, c, t) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-48 0C-58 -34 -32 -50 0 -50C34 -50 58 -34 48 0C44 10 -44 10 -48 0Z" fill="${c}"/><path d="M-18 4C-22 -8 -20 -18 -15 -24M17 4C21 -8 19 -18 14 -24" stroke="${t}" stroke-width="5" stroke-linecap="round" fill="none"/></g>`;
+const leg = (shape, a, b) => path(shape, a) + fur(shape, 21, (x, y) => y, (x, y) => lock(x, y, 92 + r(-14, 14), r(30, 44), r(7, 10), r(-6, 6), mix(a, b, rnd() * (1 - (y - 500) / 260))));
+const hind = path('M680 570L800 570C806 610 800 640 784 664L690 664C674 640 672 610 680 570Z', '#2d2a32') +
+  fur('M640 500C700 440 840 450 858 540C862 585 830 612 780 616L700 612C655 600 620 555 640 500Z', 24, (x, y) => x + y, (x, y) =>
+    lock(x, y, 42 + (y - 450) * .22 + r(-10, 10), r(42, 62), r(9, 13), r(-12, 4), ramp(['#6d656a', '#57515a', '#3d3942', '#312e36'], (y - 450) / 190 + r(-.12, .12)))) + paw(735, 672, 1.08, '#2d2a32', '#17151a');
+const farLeg = leg('M352 520L450 520C452 580 448 620 440 652L366 652Z', '#2a272f', '#4b464e') + paw(400, 672, .98, '#2a272f', '#141217');
+const nearLeg = leg('M216 520L330 520C328 580 318 620 308 655L232 655C220 620 212 580 216 520Z', '#322f37', '#5a545b') + paw(266, 676, 1.08, '#353139', '#19171c');
+
+// ---------- kraag ----------
+const cx = 280, cy = 268;
+const ruff = 'M118 262C70 380 120 500 205 560C240 600 290 628 330 600C420 560 490 470 462 340C440 250 400 220 280 220C180 220 135 230 118 262Z';
+const ruffFur = fur(ruff, 21, (x, y) => Math.hypot((x - cx), (y - 210)), (x, y) => {
+  const d = Math.hypot(x - cx, y - 230) / 330, a = Math.atan2(y - 170, (x - cx) * .85) / D;
+  let c = ramp(['#4b454b', '#6b6266', '#9b8f8d', '#b9adA8'.toLowerCase(), '#c9beb8', '#978b8a'], d + r(-.1, .12));
+  if (x > 395) c = mix(c, '#95694f', Math.min(.7, (x - 395) / 90) * r(.45, 1) * (y < 470 ? 1 : .3));
+  if (rnd() < .13) c = mix(c, '#544d54', .6);
+  return lock(x, y, a + r(-8, 8), r(54, 84), r(9, 13), (x < cx ? -1 : 1) * r(2, 16), c);
+});
+
+// ---------- kop ----------
+// oren
+const ear = m => {
+  const X = x => m * x;
+  let s = path(`M${X(-146)} -34C${X(-156)} -100 ${X(-146)} -160 ${X(-124)} -202C${X(-84)} -182 ${X(-46)} -142 ${X(-26)} -92Z`, '#2d2a31');
+  s += path(`M${X(-128)} -50C${X(-136)} -100 ${X(-130)} -142 ${X(-117)} -172C${X(-90)} -152 ${X(-66)} -122 ${X(-52)} -92Z`, '#6b5354');
+  // pluimpje op de punt
+  for (const k of [-9, 3, 14]) s += lock(X(-124) + m * k * .3, -194, m > 0 ? -98 + k : -82 - k, 30, 4, m * 4, '#2d2a31');
+  return s;
+};
+// lange lichte haren die vanuit het oor naar buiten waaieren
+const earHair = m => {
+  let s = '';
+  for (let i = 0; i < 9; i++) {
+    const t = i / 8, a = -112 - t * 66;
+    s += lock(m * (-62 - t * 62), -112 + t * 50 - Math.sin(t * Math.PI) * 12, m > 0 ? a : -180 - a, [62, 84, 70, 96, 78, 104, 84, 100, 70][i], 6.5 - t * 1.5, m * -12 + m * t * 22, ['#cbbfb4', '#f1e8dc', '#ddd1c5'][i % 3]);
+  }
+  return s;
+};
+const skull = 'M-146 -10C-152 -70 -118 -116 -66 -126C-30 -134 30 -134 66 -126C118 -116 152 -70 146 -10C148 40 112 84 62 104C30 118 -30 118 -62 104C-112 84 -148 40 -146 -10Z';
+const headFur = fur(`M134 258C128 198 162 152 214 142C250 134 310 134 346 142C398 152 432 198 426 258C428 308 392 352 342 372C310 386 250 386 218 372C168 352 132 308 134 258Z`, 18.5,
+  (x, y) => Math.hypot(x - cx, (y - cy - 34) * 1.05), (x, y) => {
+    const dx = x - cx, dy = y - cy - 34, a = Math.atan2(dy, dx) / D, d = Math.hypot(dx, dy) / 165;
+    // donker masker op het voorhoofd, warmere wangen en neusbrug
+    let c = ramp(['#5c5254', '#4b454b', '#423d45', '#3a363e', '#4d474d'], d + r(-.12, .12));
+    if (dy < -70) c = mix(c, '#2a272e', .55);
+    if (Math.abs(Math.abs(dx) - 30) < 13 && dy < -78) c = mix(c, '#75696a', .65);       // streepjes op het voorhoofd
+    if (Math.abs(dx) > 78 && dy > -28) c = mix(c, '#8a7d7c', r(.25, .75));
+    if (Math.abs(dx) < 20 && dy < 0 && dy > -70) c = mix(c, '#8a7670', .7);
+    return lock(x, y, a + r(-7, 7), r(26, 40), r(6.5, 9.5), (dx < 0 ? -1 : 1) * r(-2, 8), c);
+  });
+let cheeks = '';
+for (const m of [-1, 1]) for (let i = 9; i >= 0; i--) {
+  const a = -8 + i * 9.5, px = Math.cos(a * D) * 126, py = Math.sin(a * D) * 98 + 8;
+  cheeks += lock(m * px, py, m > 0 ? a + 10 : 170 - a, r(50, 70), 12, m * 12, i % 2 ? '#8f8381' : '#6b6265');
+}
+const whisk = [[-176, 18, 30], [-196, 44, 50], [-184, 76, 78], [-150, 108, 108]].flatMap(([x, y, c]) => [1, -1].map(m => `M${m * -40} ${56 + (y - 18) * .16}Q${m * -110} ${c * .55 + 14} ${m * x} ${y}`)).join('');
+const face = `
+<path d="M-27 14C-20 -8 20 -8 27 14C30 36 18 44 0 44C-18 44 -30 36 -27 14Z" fill="#776561"/>
+<path d="M0 46C-14 36 -54 40 -58 66C-60 90 -24 98 0 80C24 98 60 90 58 66C54 40 14 36 0 46Z" fill="#6d6265"/>
+<path d="M-50 66C-46 50 -20 46 -6 52M50 66C46 50 20 46 6 52" stroke="#857a7b" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M-30 84C-24 112 24 112 30 84C18 92 8 88 0 80C-8 88 -18 92 -30 84Z" fill="#8a6d62"/>
+<path d="M-17 30C-12 25 12 25 17 30C19 38 8 49 0 50C-8 49 -19 38 -17 30Z" fill="#17151a"/>
+<path d="M-9 32C-5 30 3 30 7 31" stroke="#6a646d" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M0 50V62M0 62C-5 76 -24 80 -35 71M0 62C5 76 24 80 35 71" stroke="#17151a" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+<g fill="#2a272e"><circle cx="-32" cy="60" r="2"/><circle cx="-42" cy="66" r="2"/><circle cx="-29" cy="68" r="2"/><circle cx="32" cy="60" r="2"/><circle cx="42" cy="66" r="2"/><circle cx="29" cy="68" r="2"/></g>
+<path d="${whisk}" stroke="#fbf7f1" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".95"/>`;
+// oogkassen; de ogen zelf staan in index.html, zodat ze kunnen bewegen
+const sockets = [-1, 1].map(m => `<g transform="translate(${m * 60} -6) scale(${m} 1)"><path d="M-44 10C-38 -24 -8 -42 22 -32C40 -26 48 -10 50 -2C44 22 24 36 0 35C-20 34 -34 24 -44 10Z" fill="#1b191e"/><path d="M-26 -40C-6 -56 24 -54 42 -38" stroke="#8d807e" stroke-width="7" stroke-linecap="round" fill="none"/></g>`).join('');
+const eye = m => `<g transform="translate(${m * 60} -6)"><ellipse rx="33" ry="28.5" fill="#b3bd80"/><ellipse rx="15" ry="22" fill="#141216"/><circle cx="9" cy="-10" r="7" fill="#fff"/></g>`;
+
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 30 1010 670" role="img" aria-label="Milou, een donkergrijze langharige Siberische kat">
+<style>.s{transform-origin:815px 540px;animation:s 4.5s ease-in-out infinite alternate}@keyframes s{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}@media(prefers-reduced-motion:reduce){.s{animation:none}}</style>
+<g class="s">${tail}</g>
+${farLeg}${path(body, '#3b3841')}${bodyFur}${hind}${nearLeg}
+${path(ruff, '#6b6266')}${ruffFur}
+<g transform="translate(${cx} ${cy})">${ear(1)}${ear(-1)}${earHair(1)}${earHair(-1)}${cheeks}${path(skull, '#3d3940')}</g>${headFur}
+<g transform="translate(${cx} ${cy})">${sockets}${face}${location.search.includes('ogen') ? eye(-1) + eye(1) : ''}</g>
+</svg>`;
+document.body.innerHTML = svg;
+</script>

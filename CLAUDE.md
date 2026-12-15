@@ -1,0 +1,31 @@
+# Website van Milou
+
+Statische site voor de hoofdpagina van https://www.miloudekat.nl. Antwoord in het Nederlands; teksten op de site zijn ook in het Nederlands.
+
+## Website en spel zijn gescheiden
+- Het spel heeft een eigen repo (`wgdejong/GameFM`, lokaal `C:\Users\wgdej\GameFM`) en staat live op https://www.miloudekat.nl/game/. Wijzig daar niets vanuit dit project.
+- Op de hosting (OVHcloud) staat het spel in `www/game`, dus binnen de map van de website (`www`). De deploy van de website mag `game` nooit overschrijven, verwijderen of leegmaken:
+  - geen `mirror --delete` en geen opschonen van `www`;
+  - geen eigen bestand of map `game` in deze repo;
+  - alleen de eigen bestanden uploaden: `index.html`, `version.txt` en `assets/`;
+  - stoppen als de doelmap niet geopend kan worden;
+  - na afloop controleren dat de website én `/game/` werken.
+- Komt er een nieuw bestand of een nieuwe map buiten `assets/` bij, pas dan ook `.github/upload.sh` en de stap "Maak het pakket klaar" in `.github/workflows/deploy.yml` aan.
+
+## Publiceren
+- Push naar `main` → testsite: https://wgdejong.github.io/miloudekat/ (GitHub Pages).
+- Gepubliceerde release → live, via `.github/workflows/deploy.yml`.
+- Maak nooit een release of tag, en start nooit een deploy, zonder uitdrukkelijk akkoord van de gebruiker.
+- Vóór de allereerste deploy: draai de workflow zonder tag (alleen kijken), bekijk wat er in `www` staat (OVH zet er een standaardpagina neer) en bespreek met de gebruiker wat er vervangen wordt.
+- Secrets `MILOU_SFTP_HOST`, `MILOU_SFTP_USER` en `MILOU_SFTP_PASSWORD` vult de gebruiker zelf in. Vraag nooit om wachtwoorden en typ ze nooit in.
+
+## Bouwen
+- Geen buildstap en geen externe bestanden of fonts. Eigen bestanden met relatieve paden, zodat de site ook op de testsite werkt. Link naar het spel met het volledige adres `https://www.miloudekat.nl/game/`.
+- Moet goed werken op iPhone en desktop.
+- Lokaal bekijken: `.claude/launch.json` (naam `website`, poort 8124; het spel gebruikt 8123). Python en Node zijn niet geïnstalleerd.
+- `assets/milou.svg` wordt gemaakt door `tools/milou-tekenen.html`; pas de SVG niet met de hand aan. De ogen staan los in `index.html` en gebruiken dezelfde `viewBox`.
+
+## Inhoud
+- Verzin geen feiten over Milou. Bekend: Siberische kat, geboren op 29 juni 2024, lange donkergrijze vacht.
+- Foto's van Milou komen niet op de site en niet in de repo: de gebruiker wil een cartoon.
+- Het e-mailadres van de gebruiker is privé: niet op de site, niet in de code en niet in commits (deze repo gebruikt het noreply-adres van GitHub).

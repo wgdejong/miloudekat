@@ -1,0 +1,101 @@
+# Zet de website op https://www.miloudekat.nl zodra er een release wordt gepubliceerd.
+#
+# Eenmalig instellen in GitHub: Settings → Secrets and variables → Actions
+#   Secrets:   MILOU_SFTP_HOST, MILOU_SFTP_USER, MILOU_SFTP_PASSWORD  (zelfde waarden als bij het spel, GameFM)
+#   Variables: MILOU_WEBSITE_DIR  (optioneel) map op de hosting, standaard www
+#
+# In www staat ook de map game, van het spel uit de repo GameFM. Deze workflow blijft daar altijd vanaf.
+#
+# Handmatig (tabblad Actions → "Website live zetten" → Run workflow):
+#   - zonder tag: alleen kijken welke bestanden er in www staan, er verandert niets
+#   - met een tag (bv. v1.0.0): die versie live zetten, ook om een oudere versie terug te zetten
+
+name: Website live zetten
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Welke versie (tag) zetten we live? Leeg = alleen kijken wat er op de hosting staat"
+        required: false
+
+concurrency:
+  group: deploy-hosting
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  SFTP_DIR: ${{ vars.MILOU_WEBSITE_DIR || 'www' }}
+  SITE_URL: https://www.miloudekat.nl
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Controleer instellingen
+        env:
+          SFTP_HOST: ${{ secrets.MILOU_SFTP_HOST }}
+          SFTP_USER: ${{ secrets.MILOU_SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.MILOU_SFTP_PASSWORD }}
+        run: |
+          missing=""
+          [ -z "$SFTP_HOST" ] && missing="$missing MILOU_SFTP_HOST"
+          [ -z "$SFTP_USER" ] && missing="$missing MILOU_SFTP_USER"
+          [ -z "$SFTP_PASSWORD" ] && missing="$missing MILOU_SFTP_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Deze secrets ontbreken:$missing (Settings → Secrets and variables → Actions)"
+            exit 1
+          fi
+          echo "Versie: ${TAG:-geen, alleen kijken}  →  map: $SFTP_DIR"
+
+      - name: Haal de versie op
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG && format('refs/tags/{0}', env.TAG) || github.sha }}
+
+      - name: Installeer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Kijk wat er op de hosting staat
+        env:
+          SFTP_HOST: ${{ secrets.MILOU_SFTP_HOST }}
+          SFTP_USER: ${{ secrets.MILOU_SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.MILOU_SFTP_PASSWORD }}
+        run: bash .github/upload.sh kijken
+
+      - name: Maak het pakket klaar (alleen de bestanden van de website)
+        if: env.TAG != ''
+        run: |
+          mkdir -p site
+          cp index.html site/
+          cp -r assets site/
+          echo "$TAG" > site/version.txt
+          find site -type f
+
+      - name: Upload via SFTP
+        if: env.TAG != ''
+        env:
+          SFTP_HOST: ${{ secrets.MILOU_SFTP_HOST }}
+          SFTP_USER: ${{ secrets.MILOU_SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.MILOU_SFTP_PASSWORD }}
+        run: bash .github/upload.sh
+
+      - name: Controleer de website en het spel
+        if: env.TAG != ''
+        run: |
+          for i in 1 2 3 4 5 6; do
+            live=$(curl -fsSL "$SITE_URL/version.txt?nc=$RANDOM" || true)
+            site=nee; spel=nee
+            curl -fsSL "$SITE_URL/?nc=$RANDOM" -o live.html && cmp -s live.html index.html && site=ja
+            curl -fsSL "$SITE_URL/game/?nc=$RANDOM" -o spel.html && grep -q '<title>Milou' spel.html && spel=ja
+            echo "Versie live: '$live' (verwacht '$TAG'), website goed: $site, spel goed: $spel"
+            [ "$live" = "$TAG" ] && [ "$site" = ja ] && [ "$spel" = ja ] && exit 0
+            sleep 5
+          done
+          echo "::error::De website of het spel werkt niet zoals verwacht op $SITE_URL"
+          exit 1
