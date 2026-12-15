@@ -54,7 +54,7 @@ jobs:
           echo "Versie: ${TAG:-geen, alleen kijken}  →  map: $SFTP_DIR"
 
       - name: Haal de versie op
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ env.TAG && format('refs/tags/{0}', env.TAG) || github.sha }}
 
