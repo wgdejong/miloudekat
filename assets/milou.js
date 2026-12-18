@@ -37,3 +37,33 @@ milou.addEventListener('click', () => {
   clearTimeout(klok);
   klok = setTimeout(() => { ballon.classList.remove('toon'); milou.classList.remove('blij'); }, 1500);
 });
+
+// Ranglijst van het spel (top 10, snelste eerst). De scores staan op de hosting van het spel.
+// Lukt ophalen niet (bijvoorbeeld op de testsite, waar geen PHP draait), dan blijft het blok verborgen.
+const medailles = ['🥇', '🥈', '🥉'];
+const tijd = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const datum = d => {
+  const [j, m, dag] = String(d).split('-').map(Number);
+  const dt = new Date(j, m - 1, dag);
+  return isNaN(dt) ? '' : dt.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' });
+};
+function toonRanglijst(top) {
+  const lijst = document.getElementById('scores');
+  const rijen = top.filter(r => r && Number.isFinite(r.time)).slice(0, 10);
+  lijst.replaceChildren(...rijen.map((r, i) => {
+    const li = document.createElement('li');
+    const cel = (klas, tekst) => { const s = document.createElement('span'); s.className = klas; s.textContent = tekst; li.append(s); };
+    cel('plek', medailles[i] || `${i + 1}.`);
+    cel('naam', String(r.name ?? ''));   // spelers kiezen hun naam zelf: alleen als tekst
+    cel('tijd', tijd(r.time));
+    cel('datum', datum(r.date));
+    return li;
+  }));
+  lijst.hidden = rijen.length === 0;
+  document.getElementById('leeg').hidden = rijen.length > 0;
+  document.getElementById('ranglijst').hidden = false;
+}
+fetch('/game/api/scores.php', { cache: 'no-store' })
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(d => { if (d && d.ok && Array.isArray(d.top)) toonRanglijst(d.top); })
+  .catch(() => {});

@@ -10,6 +10,8 @@ Statische site voor de hoofdpagina van https://www.miloudekat.nl. Antwoord in he
   - alleen de eigen bestanden uploaden: `index.html`, `version.txt` en `assets/`;
   - stoppen als de doelmap niet geopend kan worden;
   - na afloop controleren dat de website én `/game/` werken.
+- Blijf ook af van `www/test` en van de map `milou-scores` naast `www` (daar staan de scores van het spel).
+- De ranglijst op de hoofdpagina leest de scores van het spel via `GET /game/api/scores.php` (relatief pad, zelfde domein). Die API hoort bij GameFM; deze site leest alleen. Namen kiezen spelers zelf: toon ze alleen met `textContent`. Op de testsite en lokaal is er geen API, dan blijft het blok verborgen.
 - Komt er een nieuw bestand of een nieuwe map buiten `assets/` bij, pas dan ook `.github/upload.sh` en de stap "Maak het pakket klaar" in `.github/workflows/deploy.yml` aan.
 
 ## Publiceren
