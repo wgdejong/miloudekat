@@ -136,13 +136,13 @@ const face = `
 const sockets = [-1, 1].map(m => `<g transform="translate(${m * 60} -6) scale(${m} 1)"><path d="M-44 10C-38 -24 -8 -42 22 -32C40 -26 48 -10 50 -2C44 22 24 36 0 35C-20 34 -34 24 -44 10Z" fill="#1b191e"/><path d="M-26 -40C-6 -56 24 -54 42 -38" stroke="#8d807e" stroke-width="7" stroke-linecap="round" fill="none"/></g>`).join('');
 const eye = m => `<g transform="translate(${m * 60} -6)"><ellipse rx="33" ry="28.5" fill="#b3bd80"/><ellipse rx="15" ry="22" fill="#141216"/><circle cx="9" cy="-10" r="7" fill="#fff"/></g>`;
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 30 1010 670" role="img" aria-label="Milou, een donkergrijze langharige Siberische kat">
-<style>.s{transform-origin:815px 540px;animation:s 4.5s ease-in-out infinite alternate}@keyframes s{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}@media(prefers-reduced-motion:reduce){.s{animation:none}}</style>
-<g class="s">${tail}</g>
-${farLeg}${path(body, '#3b3841')}${bodyFur}${hind}${nearLeg}
+// De staart staat in een eigen bestand, zodat de pagina hem los kan laten bewegen.
+const kader = (inhoud, extra) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 30 1010 670" ${extra}>\n${inhoud}\n</svg>`;
+const staart = kader(tail, 'data-bestand="milou-staart.svg"');
+const lijf = kader(`${farLeg}${path(body, '#3b3841')}${bodyFur}${hind}${nearLeg}
 ${path(ruff, '#6b6266')}${ruffFur}
 <g transform="translate(${cx} ${cy})">${ear(1)}${ear(-1)}${earHair(1)}${earHair(-1)}${cheeks}${path(skull, '#3d3940')}</g>${headFur}
-<g transform="translate(${cx} ${cy})">${sockets}${face}${location.search.includes('ogen') ? eye(-1) + eye(1) : ''}</g>
-</svg>`;
-document.body.innerHTML = svg;
+<g transform="translate(${cx} ${cy})">${sockets}${face}${location.search.includes('ogen') ? eye(-1) + eye(1) : ''}</g>`, 'data-bestand="milou.svg"');
+document.body.innerHTML = staart + lijf;
+document.head.insertAdjacentHTML('beforeend', '<style>svg{position:absolute;inset:0;width:100%}</style>');
 </script>

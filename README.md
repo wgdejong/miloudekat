@@ -22,6 +22,14 @@ powershell -ExecutionPolicy Bypass -File .claude/serve.ps1
 
 Open daarna http://localhost:8124.
 
+## Dag, nacht en kerst
+
+De pagina volgt de klok van de browser: ochtend, dag, avond en nacht. In december is het vanzelf kerst. Uitproberen kan door iets achter het adres te zetten:
+
+- `?uur=21`: avond of nacht
+- `?maand=12`: kerst
+- `?uur=12&maand=7`: een zomerse middag
+
 ## Eenmalig instellen
 
 Vul in deze repo onder **Settings → Secrets and variables → Actions** drie secrets in, met dezelfde waarden als in GameFM:
@@ -48,4 +56,4 @@ Pas `tools/milou-tekenen.html` aan en maak de tekening opnieuw (met Microsoft Ed
 powershell -ExecutionPolicy Bypass -File tools/teken.ps1
 ```
 
-De ogen staan los in `index.html`, zodat ze kunnen bewegen. `assets/icoon.png` en `assets/delen.png` zijn losse afbeeldingen en veranderen niet vanzelf mee.
+Dit maakt `assets/milou.svg` en `assets/milou-staart.svg`. De ogen en de kerstmuts staan los in `index.html`, zodat ze kunnen bewegen of verdwijnen. `assets/icoon.png` en `assets/delen.png` zijn losse afbeeldingen en veranderen niet vanzelf mee.

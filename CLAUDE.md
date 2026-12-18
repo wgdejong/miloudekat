@@ -25,7 +25,9 @@ Statische site voor de hoofdpagina van https://www.miloudekat.nl. Antwoord in he
 - Geen buildstap en geen externe bestanden of fonts. Eigen bestanden met relatieve paden, zodat de site ook op de testsite werkt. Link naar het spel met het volledige adres `https://www.miloudekat.nl/game/`.
 - Moet goed werken op iPhone en desktop.
 - Lokaal bekijken: `.claude/launch.json` (naam `website`, poort 8124; het spel gebruikt 8123). Python en Node zijn niet geïnstalleerd.
-- `assets/milou.svg` wordt gemaakt door `tools/milou-tekenen.html`; pas de SVG niet met de hand aan. De ogen staan los in `index.html` en gebruiken dezelfde `viewBox`.
+- `assets/milou.svg` (lijf) en `assets/milou-staart.svg` worden gemaakt door `tools/milou-tekenen.html`; pas ze niet met de hand aan. De ogen, dichte ogen, boze blik en kerstmuts staan los in `index.html` en gebruiken dezelfde `viewBox`.
+- Dag, nacht en kerst volgen de klok van de browser (`assets/tijd.js`): `data-tijd` op `<html>` is `ochtend`, `dag`, `avond` of `nacht`, en de class `kerst` staat er de hele maand december op. Uitproberen kan met `?uur=21&maand=12` achter het adres.
+- Verandert er iets aan CSS, JavaScript of de tekening, hoog dan het nummer `?v=` in `index.html` op, anders zien bezoekers nog de oude versie uit hun cache.
 
 ## Inhoud
 - Verzin geen feiten over Milou. Bekend: Siberische kat, geboren op 29 juni 2024, lange donkergrijze vacht.

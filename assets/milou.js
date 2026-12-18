@@ -26,17 +26,126 @@ function kijk(x, y) {
 addEventListener('pointermove', e => kijk(e.clientX, e.clientY), { passive: true });
 addEventListener('pointerdown', e => kijk(e.clientX, e.clientY), { passive: true });
 
-// Aaien
+// ---------- Milou aaien, boos maken, laten slapen ----------
+const rustig = matchMedia('(prefers-reduced-motion: reduce)');
+const isNacht = () => document.documentElement.dataset.tijd === 'nacht';
 const ballon = document.getElementById('ballon');
 const geluiden = ['Miauw!', 'Prrrrr', 'Mrrrauw?', 'Prrt!'];
-let beurt = 0, klok;
-milou.addEventListener('click', () => {
-  ballon.textContent = geluiden[beurt++ % geluiden.length];
+let beurt = 0, klok, slaapklok, tikken = [];
+
+function reageer(tekst, stand, duur) {
+  ballon.textContent = tekst;
   ballon.classList.add('toon');
-  milou.classList.add('blij');
+  milou.classList.remove('blij', 'boos');
+  if (stand) milou.classList.add(stand);
   clearTimeout(klok);
-  klok = setTimeout(() => { ballon.classList.remove('toon'); milou.classList.remove('blij'); }, 1500);
+  klok = setTimeout(() => { ballon.classList.remove('toon'); milou.classList.remove('blij', 'boos'); }, duur);
+}
+function hartjes() {
+  if (rustig.matches) return;
+  for (let i = 0; i < 5; i++) {
+    const h = document.createElement('span');
+    h.className = 'hartje'; h.textContent = '♥'; h.setAttribute('aria-hidden', 'true');
+    h.style.left = `${12 + Math.random() * 34}%`;
+    milou.append(h);
+    h.animate([{ transform: 'translateY(0) scale(.4)', opacity: 0 }, { opacity: 1, offset: .25 },
+      { transform: `translate(${Math.random() * 60 - 30}px, -${90 + Math.random() * 70}px) scale(1.1)`, opacity: 0 }],
+      { duration: 1300 + Math.random() * 500, delay: i * 110, easing: 'ease-out', fill: 'both' }).onfinish = () => h.remove();
+  }
+}
+// Doet niemand iets, dan valt ze in slaap ('s nachts sneller). Alleen een aai maakt haar wakker.
+function slaap() {
+  ballon.classList.remove('toon');
+  milou.classList.remove('blij', 'boos');
+  milou.classList.add('slaapt');
+}
+function blijfWakker() {
+  clearTimeout(slaapklok);
+  slaapklok = setTimeout(slaap, isNacht() ? 20000 : 45000);
+}
+for (const soort of ['pointermove', 'pointerdown', 'keydown', 'scroll']) addEventListener(soort, blijfWakker, { passive: true });
+blijfWakker();
+
+milou.addEventListener('click', () => {
+  if (milou.classList.contains('slaapt')) {
+    milou.classList.remove('slaapt');
+    tikken = [];
+    return reageer('Mrrr... miauw?', '', 1800);
+  }
+  const nu = Date.now();
+  tikken = tikken.filter(t => nu - t < 4000).concat(nu);
+  if (tikken.length > 6) return reageer('Grrr, nu is het genoeg!', 'boos', 2200);
+  hartjes();
+  reageer(geluiden[beurt++ % geluiden.length], 'blij', 1500);
 });
+
+// ---------- Vang de muis ----------
+{
+  const muis = document.getElementById('muis'), tuin = muis.parentElement, vangst = document.getElementById('vangst');
+  let gevangen = 0, loop = null, vluchten = false;
+  try { gevangen = parseInt(localStorage.getItem('muizen'), 10) || 0; } catch {}
+  const toon = () => {
+    vangst.textContent = `🐭 ${gevangen} ${gevangen === 1 ? 'muis' : 'muizen'} gevangen`;
+    vangst.hidden = gevangen === 0;
+  };
+  toon();
+  const zet = (x, kant) => `translateX(${x}px) scaleX(${kant})`;
+  function ren() {
+    vluchten = false;
+    const breed = tuin.clientWidth, kant = Math.random() < .5 ? 1 : -1, boven = Math.random() < .6;
+    muis.style.top = boven ? '.6rem' : 'auto';
+    muis.style.bottom = boven ? 'auto' : '.6rem';
+    muis.dataset.kant = kant;
+    if (rustig.matches) { muis.style.transform = zet(Math.random() * (breed - 110), kant); return; }
+    const van = kant > 0 ? -120 : breed + 20, naar = kant > 0 ? breed + 20 : -120;
+    loop = muis.animate([{ transform: zet(van, kant) }, { transform: zet(naar, kant) }],
+      { duration: (breed + 140) / (130 + Math.random() * 110 + Math.min(gevangen, 20) * 6) * 1000, delay: 600 + Math.random() * 1600, fill: 'both' });
+    loop.onfinish = ren;
+  }
+  function vang() {
+    if (vluchten) return;
+    vluchten = true;
+    gevangen++;
+    try { localStorage.setItem('muizen', gevangen); } catch {}
+    toon();
+    if (rustig.matches) return ren();
+    // Piep! En weg is hij.
+    const x = muis.getBoundingClientRect().left - tuin.getBoundingClientRect().left, kant = +muis.dataset.kant;
+    loop.onfinish = null;
+    loop.cancel();
+    const piep = document.createElement('span');
+    piep.className = 'piep'; piep.textContent = 'Piep!'; piep.setAttribute('aria-hidden', 'true');
+    piep.style.left = `${Math.max(8, Math.min(tuin.clientWidth - 70, x + 20))}px`;
+    piep.style.top = `${muis.offsetTop - 14}px`;
+    tuin.append(piep);
+    setTimeout(() => piep.remove(), 900);
+    loop = muis.animate([{ transform: zet(x, kant) }, { transform: `${zet(x, kant)} translateY(-16px)`, offset: .3 }, { transform: zet(kant > 0 ? tuin.clientWidth + 20 : -120, kant) }],
+      { duration: 650, easing: 'ease-in', fill: 'both' });
+    loop.onfinish = ren;
+  }
+  muis.addEventListener('pointerdown', vang);
+  muis.addEventListener('click', e => { if (e.detail === 0) vang(); });   // toetsenbord
+  ren();
+}
+
+// ---------- Sterren (alleen 's nachts zichtbaar) ----------
+for (let i = 0; i < 70; i++) {
+  const s = document.createElement('i'), maat = 1.5 + Math.random() ** 3 * 4;
+  s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${maat}px;height:${maat}px;opacity:${.4 + Math.random() * .6}`;
+  document.querySelector('.sterren').append(s);
+}
+
+// ---------- Kerst (de hele maand december, zie tijd.js) ----------
+if (document.documentElement.classList.contains('kerst')) {
+  document.getElementById('groet').textContent = new Date().getDate() > 26 && new Date().getMonth() === 11
+    ? 'Milou wenst je een gelukkig nieuwjaar!' : 'Milou wenst je een vrolijk kerstfeest!';
+  const sneeuw = document.getElementById('sneeuw');
+  for (let i = 0; i < 30; i++) {
+    const v = document.createElement('i'), maat = 4 + Math.random() * 7, duur = 9 + Math.random() * 10;
+    v.style.cssText = `left:${Math.random() * 100}%;width:${maat}px;height:${maat}px;animation-duration:${duur}s;animation-delay:-${Math.random() * duur}s;--zwaai:${Math.random() * 80 - 40}px`;
+    sneeuw.append(v);
+  }
+}
 
 // Ranglijst van het spel (top 10, snelste eerst). De scores staan op de hosting van het spel.
 // Lukt ophalen niet (bijvoorbeeld op de testsite, waar geen PHP draait), dan blijft het blok verborgen.
