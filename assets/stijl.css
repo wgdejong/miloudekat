@@ -1,7 +1,7 @@
 :root {
   --inkt: #2b2530; --room: #fff8ee; --koraal: #e9806e; --geel: #f2c94c;
   --lucht: #8ecbf0; --gras: #8fbf6f; --dakpan: #c7674b;
-  --kat: min(100vw, 900px, 92svh);
+  --kat: min(100vw, 900px, 92svh); --dak: clamp(96px, calc(var(--kat) * .3), 170px);
   --boven: #6db6ea; --midden: #8ecbf0; --onder: #d3ecfa; --hemeltekst: var(--inkt);
   --steen: #a99b86; --gras1: #8fbf6f; --gras2: #97c777; --grastekst: var(--inkt); --wolk: #fff;
 }
@@ -46,7 +46,7 @@ h1 {
 @keyframes drijf { to { transform: translateX(70px); } }
 
 .milou {
-  position: relative; z-index: 3; width: var(--kat); flex: none; margin-top: auto; margin-bottom: calc(var(--kat) * -.035);
+  position: relative; z-index: 3; width: var(--kat); flex: none; margin-top: auto; margin-bottom: calc(var(--dak) * .34 - var(--kat) * .02);
   padding: 0; border: 0; background: none; cursor: pointer; font: inherit; touch-action: manipulation;
 }
 .milou .lijf { position: relative; display: block; width: 100%; height: auto; }
@@ -82,10 +82,11 @@ h1 {
 }
 .ballon.toon { transform: scale(1); }
 
-.pannen {
-  position: absolute; z-index: 1; left: 0; right: 0; bottom: 30px; height: 40px;
-  background: radial-gradient(ellipse 38px 40px at 50% 100%, #8f4430 52%, #d87a5c 54% 74%, var(--dakpan) 76% 98%, transparent 100%) center bottom / 76px 40px repeat-x;
-}
+/* het dakvlak: pannen, met bovenaan de nok */
+.pannen { position: absolute; z-index: 1; left: 0; right: 0; bottom: 30px; height: var(--dak); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='56'%3E%3Cpath d='M0 56V70Q0 94 30 94Q60 94 60 70V56Z' fill='%23c7674b' stroke='%238f4430' stroke-width='2.5'/%3E%3Cpath d='M10 56V74' stroke='%23dd8466' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M-30 28V42Q-30 66 0 66Q30 66 30 42V28Z' fill='%23c7674b' stroke='%238f4430' stroke-width='2.5'/%3E%3Cpath d='M-20 28V46' stroke='%23dd8466' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M30 28V42Q30 66 60 66Q90 66 90 42V28Z' fill='%23c7674b' stroke='%238f4430' stroke-width='2.5'/%3E%3Cpath d='M40 28V46' stroke='%23dd8466' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M0 0V14Q0 38 30 38Q60 38 60 14V0Z' fill='%23c7674b' stroke='%238f4430' stroke-width='2.5'/%3E%3Cpath d='M10 0V18' stroke='%23dd8466' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M-30 -28V-14Q-30 10 0 10Q30 10 30 -14V-28Z' fill='%23c7674b' stroke='%238f4430' stroke-width='2.5'/%3E%3Cpath d='M-20 -28V-10' stroke='%23dd8466' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M30 -28V-14Q30 10 60 10Q90 10 90 -14V-28Z' fill='%23c7674b' stroke='%238f4430' stroke-width='2.5'/%3E%3Cpath d='M40 -28V-10' stroke='%23dd8466' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center bottom; }
+.pannen::before { content: ""; position: absolute; inset: -9px 0 auto; height: 22px; background: radial-gradient(ellipse 34px 22px at 50% 100%, #d87a5c 88%, #8f4430 90% 99%, transparent) center top / 60px 22px repeat-x; }
+/* schaduw onder Milou */
+.milou::before { content: ""; position: absolute; left: 12%; right: 20%; bottom: -1%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, #2b253088, transparent); }
 .goot {
   position: relative; z-index: 2; flex: none; width: 100%; height: 36px;
   background: linear-gradient(#e3e8ea 0 7px, #aab3b8 7px, #7d868c 75%, #5f676d);
@@ -140,7 +141,8 @@ h1 {
   .zon { top: -70px; right: -70px; width: 240px; height: 240px; }
   .goot { margin-top: auto; }
   .welkom { align-self: flex-start; text-align: left; padding-left: max(5vw, calc(50vw - 600px)); padding-bottom: 0; }
-  .milou { --kat: min(57vw, 96svh, 940px); position: absolute; right: max(2vw, calc(50vw - 640px)); bottom: 36px; }
+  .lucht { --kat: min(57vw, 88svh, 940px); --dak: clamp(96px, calc(var(--kat) * .17), 150px); }
+  .milou { position: absolute; right: max(2vw, calc(50vw - 640px)); bottom: calc(36px + var(--dak) * .34 - var(--kat) * .02); margin: 0; }
   .w1 { top: 62%; left: 8%; }
   .w2 { top: 12%; right: 34%; }
 }
@@ -171,12 +173,14 @@ h1 {
 .kerst[data-tijd="avond"] { --gras1: #d6d3e8; --gras2: #dbd8ec; }
 .kerst[data-tijd="nacht"] { --gras1: #aab8d8; --gras2: #b0bddc; }
 .kerst .muts, .kerst .muismuts, .kerst .krans { display: block; }
-.kerst .boom { display: block; position: absolute; left: 38%; bottom: 2.5%; width: 54%; height: auto; }
+/* de boom staat achter de nok: het dakvlak valt over de pot */
+.kerst .boom { display: block; position: absolute; z-index: 0; width: calc(var(--kat) * .44); height: auto; left: calc(50% - var(--kat) * .1); bottom: calc(14px + var(--dak)); }
 .kerst .ballon { z-index: 1; }
-.kerst .pannen { bottom: 34px; background: radial-gradient(ellipse 38px 40px at 50% 100%, #8f4430 44%, #d87a5c 46% 62%, var(--dakpan) 64% 74%, #fff 76% 98%, transparent 100%) center bottom / 76px 40px repeat-x; }
+.kerst .pannen { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='56'%3E%3Cpath d='M0 56V70Q0 94 30 94Q60 94 60 70V56Z' fill='%23c7674b' stroke='%238f4430' stroke-width='2.5'/%3E%3Cpath d='M10 56V74' stroke='%23dd8466' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M7 85Q15 92 30 92Q45 92 53 85' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M-30 28V42Q-30 66 0 66Q30 66 30 42V28Z' fill='%23c7674b' stroke='%238f4430' stroke-width='2.5'/%3E%3Cpath d='M-20 28V46' stroke='%23dd8466' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M-23 57Q-15 64 0 64Q15 64 23 57' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M30 28V42Q30 66 60 66Q90 66 90 42V28Z' fill='%23c7674b' stroke='%238f4430' stroke-width='2.5'/%3E%3Cpath d='M40 28V46' stroke='%23dd8466' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M37 57Q45 64 60 64Q75 64 83 57' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M0 0V14Q0 38 30 38Q60 38 60 14V0Z' fill='%23c7674b' stroke='%238f4430' stroke-width='2.5'/%3E%3Cpath d='M10 0V18' stroke='%23dd8466' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M7 29Q15 36 30 36Q45 36 53 29' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M-30 -28V-14Q-30 10 0 10Q30 10 30 -14V-28Z' fill='%23c7674b' stroke='%238f4430' stroke-width='2.5'/%3E%3Cpath d='M-20 -28V-10' stroke='%23dd8466' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M-23 1Q-15 8 0 8Q15 8 23 1' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M30 -28V-14Q30 10 60 10Q90 10 90 -14V-28Z' fill='%23c7674b' stroke='%238f4430' stroke-width='2.5'/%3E%3Cpath d='M40 -28V-10' stroke='%23dd8466' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M37 1Q45 8 60 8Q75 8 83 1' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.kerst .pannen::before { inset: -14px 0 auto; height: 30px; background: radial-gradient(ellipse 48px 30px at 50% 100%, #fff 97%, transparent) center top / 74px 30px repeat-x; }
 .kerst .goot { background: linear-gradient(#fff 0 10px, #aab3b8 10px, #7d868c 75%, #5f676d); }
 .kerst[data-tijd="nacht"] .goot { background: linear-gradient(#dfe7f7 0 10px, #626b80 10px, #474f63 75%, #353b4d); }
-.kerst[data-tijd="nacht"] .pannen { filter: brightness(.82); }
+.kerst[data-tijd="nacht"] .pannen { filter: brightness(.88) saturate(.8); }
 .kerst .ranglijst { box-shadow: 0 8px 0 #a9bdd2; }
 .kerst .knop { background: #c8352f; color: #fff; }
 
@@ -193,8 +197,9 @@ h1 {
 .kerst .raam { border-bottom-color: #fff; }
 .kerst .tuinboom { display: block; position: absolute; bottom: 2rem; width: min(20vw, 270px); height: auto; }
 .tuinboom.links { left: 5vw; } .tuinboom.rechts { right: 5vw; }
+@media (min-width: 600px) { .kerst .boom { width: calc(var(--kat) * .37); } }
 @media (min-width: 900px) {
-  .kerst .boom { left: -32%; width: 34%; }
+  .kerst .boom { left: auto; right: calc(max(2vw, 50vw - 640px) + var(--kat) * .99); width: calc(var(--kat) * .34); }
   .kerst .w1 { top: 17%; left: 43%; }
 }
 @media (max-width: 899px) {
