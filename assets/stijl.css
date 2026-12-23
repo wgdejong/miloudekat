@@ -39,6 +39,11 @@ h1 {
   text-shadow: 0 .045em 0 var(--inkt);
 }
 .welkom p { margin: .9rem 0 1.4rem; font-size: 1.3rem; font-weight: 700; }
+/* het vlaggetje van de andere taal */
+.taalknop { position: absolute; z-index: 12; top: calc(env(safe-area-inset-top) + 8px); left: calc(env(safe-area-inset-left) + 8px); padding: 9px 7px; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+.taalknop svg { display: block; width: 36px; height: 24px; border-radius: 5px; box-shadow: 0 0 0 2px var(--room), 0 3px 0 2px var(--inkt); transition: transform .12s; }
+.taalknop:hover svg { transform: translateY(-1px); }
+html[lang="nl"] .vlag-nl, html[lang="en"] .vlag-en { display: none; }
 .zon { position: absolute; top: -60px; right: -60px; width: 160px; height: 160px; border-radius: 50%; background: var(--geel); }
 .wolk { position: absolute; overflow: visible; fill: var(--wolk); opacity: .85; animation: drijf 26s ease-in-out infinite alternate; }
 .w1 { width: 170px; top: 36%; left: -50px; }

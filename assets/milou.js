@@ -1,5 +1,7 @@
+// Teksten staan in taal.js (t = de teksten in de gekozen taal)
+
 // Leeftijd en verjaardag van Milou (geboren op 29 juni 2024)
-{
+function toonLeeftijd() {
   const nu = new Date(), vandaag = new Date(nu.getFullYear(), nu.getMonth(), nu.getDate());
   let verjaardag = new Date(nu.getFullYear(), 5, 29);
   const jaar = nu.getFullYear() - 2024 - (vandaag < verjaardag ? 1 : 0);
@@ -7,10 +9,12 @@
   const dagen = Math.round((verjaardag - vandaag) / 864e5);
   const el = document.getElementById('leeftijd');
   el.textContent = dagen === 0
-    ? `Hoera! Milou is vandaag ${jaar} geworden.`
-    : `Ze is nu ${jaar} jaar. Nog ${dagen} ${dagen === 1 ? 'nachtje' : 'nachtjes'} slapen tot ze ${jaar + 1} wordt.`;
+    ? t.jarig(jaar)
+    : t.leeftijd(jaar, dagen);
   el.hidden = false;
 }
+toonLeeftijd();
+addEventListener('taalwissel', toonLeeftijd);
 
 // Haar ogen volgen de muis of vinger
 const milou = document.getElementById('milou');
@@ -30,7 +34,6 @@ addEventListener('pointerdown', e => kijk(e.clientX, e.clientY), { passive: true
 const rustig = matchMedia('(prefers-reduced-motion: reduce)');
 const isNacht = () => document.documentElement.dataset.tijd === 'nacht';
 const ballon = document.getElementById('ballon');
-const geluiden = ['Miauw!', 'Prrrrr', 'Mrrrauw?', 'Prrt!'];
 let beurt = 0, klok, slaapklok, tikken = [];
 
 function reageer(tekst, stand, duur) {
@@ -70,13 +73,13 @@ milou.addEventListener('click', () => {
   if (milou.classList.contains('slaapt')) {
     milou.classList.remove('slaapt');
     tikken = [];
-    return reageer('Mrrr... miauw?', '', 1800);
+    return reageer(t.wakker, '', 1800);
   }
   const nu = Date.now();
-  tikken = tikken.filter(t => nu - t < 4000).concat(nu);
-  if (tikken.length > 6) return reageer('Grrr, nu is het genoeg!', 'boos', 2200);
+  tikken = tikken.filter(tik => nu - tik < 4000).concat(nu);
+  if (tikken.length > 6) return reageer(t.boos, 'boos', 2200);
   hartjes();
-  reageer(geluiden[beurt++ % geluiden.length], 'blij', 1500);
+  reageer(t.geluiden[beurt++ % t.geluiden.length], 'blij', 1500);
 });
 
 // ---------- Vang de muis ----------
@@ -85,10 +88,11 @@ milou.addEventListener('click', () => {
   let gevangen = 0, loop = null, vluchten = false;
   try { gevangen = parseInt(localStorage.getItem('muizen'), 10) || 0; } catch {}
   const toon = () => {
-    vangst.textContent = `🐭 ${gevangen} ${gevangen === 1 ? 'muis' : 'muizen'} gevangen`;
+    vangst.textContent = t.muizen(gevangen);
     vangst.hidden = gevangen === 0;
   };
   toon();
+  addEventListener('taalwissel', toon);
   const zet = (x, kant) => `translateX(${x}px) scaleX(${kant})`;
   function ren() {
     vluchten = false;
@@ -114,7 +118,7 @@ milou.addEventListener('click', () => {
     loop.onfinish = null;
     loop.cancel();
     const piep = document.createElement('span');
-    piep.className = 'piep'; piep.textContent = 'Piep!'; piep.setAttribute('aria-hidden', 'true');
+    piep.className = 'piep'; piep.textContent = t.piep; piep.setAttribute('aria-hidden', 'true');
     piep.style.left = `${Math.max(8, Math.min(tuin.clientWidth - 70, x + 20))}px`;
     piep.style.top = `${muis.offsetTop - 14}px`;
     tuin.append(piep);
@@ -137,8 +141,11 @@ for (let i = 0; i < 70; i++) {
 
 // ---------- Kerst (de hele maand december, zie tijd.js) ----------
 if (document.documentElement.classList.contains('kerst')) {
-  document.getElementById('groet').textContent = new Date().getDate() > 26 && new Date().getMonth() === 11
-    ? 'Milou wenst je een gelukkig nieuwjaar!' : 'Milou wenst je een vrolijk kerstfeest!';
+  const wens = () => {
+    document.getElementById('groet').textContent = new Date().getDate() > 26 && new Date().getMonth() === 11 ? t.nieuwjaar : t.kerst;
+  };
+  wens();
+  addEventListener('taalwissel', wens);
   const sneeuw = document.getElementById('sneeuw');
   for (let i = 0; i < 30; i++) {
     const v = document.createElement('i'), maat = 4 + Math.random() * 7, duur = 9 + Math.random() * 10;
@@ -154,9 +161,11 @@ const tijd = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2
 const datum = d => {
   const [j, m, dag] = String(d).split('-').map(Number);
   const dt = new Date(j, m - 1, dag);
-  return isNaN(dt) ? '' : dt.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' });
+  return isNaN(dt) ? '' : dt.toLocaleDateString(t.datum, { day: 'numeric', month: 'short', year: 'numeric' });
 };
+let scores = null;
 function toonRanglijst(top) {
+  scores = top;
   const lijst = document.getElementById('scores');
   const rijen = top.filter(r => r && Number.isFinite(r.time)).slice(0, 10);
   lijst.replaceChildren(...rijen.map((r, i) => {
@@ -172,6 +181,7 @@ function toonRanglijst(top) {
   document.getElementById('leeg').hidden = rijen.length > 0;
   document.getElementById('ranglijst').hidden = false;
 }
+addEventListener('taalwissel', () => { if (scores) toonRanglijst(scores); });
 fetch('/game/api/scores.php', { cache: 'no-store' })
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
   .then(d => { if (d && d.ok && Array.isArray(d.top)) toonRanglijst(d.top); })

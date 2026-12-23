@@ -28,6 +28,8 @@ Statische site voor de hoofdpagina van https://www.miloudekat.nl. Antwoord in he
 - `assets/milou.svg` (lijf) en `assets/milou-staart.svg` worden gemaakt door `tools/milou-tekenen.html`; pas ze niet met de hand aan. De ogen, dichte ogen, boze blik en kerstmuts staan los in `index.html` en gebruiken dezelfde `viewBox`.
 - Dag, nacht en kerst volgen de klok van de browser (`assets/tijd.js`): `data-tijd` op `<html>` is `ochtend`, `dag`, `avond` of `nacht`, en de class `kerst` staat er de hele maand december op. Uitproberen kan met `?uur=21&maand=12` achter het adres.
 - Verandert er iets aan CSS, JavaScript of de tekening, hoog dan het nummer `?v=` in `index.html` op, anders zien bezoekers nog de oude versie uit hun cache.
+- De site is tweetalig: Nederlands (standaard) en Engels, op één pagina. De Nederlandse vaste teksten staan in `index.html` met `data-t`, de Engelse en alle teksten uit het script in `assets/taal.js`. Voeg nieuwe tekst altijd in beide talen toe.
+- Taalafspraak met het spel: `?taal=nl` of `?taal=en` in het adres is leidend, daarna `localStorage` `milou-taal`, anders `nl`. De links naar het spel krijgen `?taal=` vanzelf mee.
 
 ## Inhoud
 - Verzin geen feiten over Milou. Bekend: Siberische kat, geboren op 29 juni 2024, lange donkergrijze vacht.

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Milou de kat</title>
-<meta name="description" content="Dit is Milou, een donkergrijze, langharige Siberische kat. Speel ook haar eigen spel.">
+<title data-t="titel">Milou de kat</title>
+<meta name="description" data-t="omschrijving" data-t-attr="content" content="Dit is Milou, een donkergrijze, langharige Siberische kat. Speel ook haar eigen spel.">
 <meta name="theme-color" content="#8ecbf0">
 <meta property="og:title" content="Milou de kat">
 <meta property="og:description" content="Een Siberische kat met een eigen spel.">
@@ -14,8 +14,8 @@
 <meta property="og:image" content="https://www.miloudekat.nl/assets/delen.png">
 <link rel="icon" type="image/png" href="assets/icoon.png">
 <link rel="apple-touch-icon" href="assets/icoon.png">
-<link rel="stylesheet" href="assets/stijl.css?v=1.2.1">
-<script src="assets/tijd.js?v=1.2.1"></script>
+<link rel="stylesheet" href="assets/stijl.css?v=1.3.0">
+<script src="assets/tijd.js?v=1.3.0"></script>
 </head>
 <body>
 
@@ -27,17 +27,22 @@
   <svg class="wolk w1" viewBox="0 0 200 80" aria-hidden="true"><path d="M30 78a28 28 0 0 1 2-56 44 44 0 0 1 82-6 34 34 0 0 1 48 22 20 20 0 0 1 6 40Z"/></svg>
   <svg class="wolk w2" viewBox="0 0 200 80" aria-hidden="true"><path d="M30 78a28 28 0 0 1 2-56 44 44 0 0 1 82-6 34 34 0 0 1 48 22 20 20 0 0 1 6 40Z"/></svg>
 
+  <button class="taalknop" id="taalknop" type="button" lang="en" data-t="wissel" data-t-attr="aria-label" aria-label="View this page in English">
+    <svg class="vlag-en" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/></svg>
+    <svg class="vlag-nl" viewBox="0 0 60 40" aria-hidden="true"><path fill="#fff" d="M0 0h60v40H0z"/><path fill="#ae1c28" d="M0 0h60v13.3H0z"/><path fill="#21468b" d="M0 26.7h60V40H0z"/></svg>
+  </button>
+
   <div class="welkom">
     <h1>Milou</h1>
-    <p id="groet">Siberische kat met een eigen spel.</p>
-    <a class="knop" href="https://www.miloudekat.nl/game/">Speel het spel</a>
+    <p id="groet" data-t="groet">Siberische kat met een eigen spel.</p>
+    <a class="knop" data-t="speel" href="https://www.miloudekat.nl/game/">Speel het spel</a>
   </div>
 
-  <img class="boom" src="assets/kerstboom.svg" width="300" height="430" loading="lazy" alt="">
+  <img class="boom" src="assets/kerstboom.svg" width="300" height="430" alt="">
 
-  <button class="milou" id="milou" type="button" aria-label="Aai Milou">
-    <img class="staart" src="assets/milou-staart.svg?v=1.2.1" width="1010" height="670" alt="">
-    <img class="lijf" src="assets/milou.svg?v=1.2.1" width="1010" height="670" alt="Cartoon van Milou: een donkergrijze, langharige kat met een lichte kraag, pluimpjes in haar oren en groengrijze ogen">
+  <button class="milou" id="milou" type="button" data-t="aai" data-t-attr="aria-label" aria-label="Aai Milou">
+    <img class="staart" src="assets/milou-staart.svg?v=1.3.0" width="1010" height="670" alt="">
+    <img class="lijf" src="assets/milou.svg?v=1.3.0" width="1010" height="670" data-t="plaatje" data-t-attr="alt" alt="Cartoon van Milou: een donkergrijze, langharige kat met een lichte kraag, pluimpjes in haar oren en groengrijze ogen">
     <!-- zelfde viewBox als milou.svg; los, zodat de ogen kunnen bewegen -->
     <svg class="ogen" viewBox="40 30 1010 670" aria-hidden="true">
       <g class="oog" id="oogL"><ellipse cx="220" cy="262" rx="33" ry="28.5" fill="#b3bd80"/><g class="pupil"><ellipse cx="220" cy="262" rx="15" ry="22" fill="#141216"/><circle cx="229" cy="252" r="7" fill="#fff"/></g></g>
@@ -63,31 +68,32 @@
     <div class="lampjes" aria-hidden="true"></div>
     <div class="raam">
       <svg class="krans" viewBox="0 0 120 130" aria-hidden="true"><circle cx="60" cy="56" r="40" fill="none" stroke="#256b41" stroke-width="24"/><circle cx="60" cy="56" r="40" fill="none" stroke="#3c9a61" stroke-width="15" stroke-dasharray="9 6"/><g fill="#d9413a"><circle cx="60" cy="16" r="6"/><circle cx="95" cy="37" r="6"/><circle cx="25" cy="37" r="6"/><circle cx="26" cy="78" r="6"/><circle cx="94" cy="78" r="6"/></g><path d="M60 94L30 80V112ZM60 94L90 80V112Z" fill="#d9413a"/><path d="M57 98L42 128L54 124L60 102L66 124L78 128L63 98Z" fill="#b5302c"/><circle cx="60" cy="95" r="8" fill="#e9605a"/></svg>
-      <h2>Wie is Milou?</h2>
-      <p>Milou is een Siberische kat, geboren op 29 juni 2024. Ze heeft een lange, donkergrijze vacht met een lichte kraag.</p>
+      <h2 data-t="wie">Wie is Milou?</h2>
+      <p data-t="over">Milou is een Siberische kat, geboren op 29 juni 2024. Ze heeft een lange, donkergrijze vacht met een lichte kraag.</p>
       <p class="leeftijd" id="leeftijd" hidden></p>
     </div>
   </section>
 
   <section class="tuin">
-    <button class="muis" id="muis" type="button" aria-label="Vang de muis"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M34 38C14 44 12 26 2 32" stroke="#b58b8b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M28 44C26 20 52 10 76 18C92 22 108 32 114 38C114 44 106 45 98 45Z" fill="#8f8f99"/><circle cx="78" cy="17" r="10" fill="#a9a9b3"/><circle cx="78" cy="17" r="5.5" fill="#e8b4b8"/><circle cx="97" cy="31" r="2.8" fill="#17151a"/><circle cx="114" cy="38" r="3" fill="#d98a92"/><path class="muismuts" d="M66 12C66 0 76 -8 88 -8L92 8Z" fill="#d9413a"/><circle class="muismuts" cx="89" cy="-8" r="4.5" fill="#fff8ee"/></svg></button>
+    <button class="muis" id="muis" type="button" data-t="vang" data-t-attr="aria-label" aria-label="Vang de muis"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M34 38C14 44 12 26 2 32" stroke="#b58b8b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M28 44C26 20 52 10 76 18C92 22 108 32 114 38C114 44 106 45 98 45Z" fill="#8f8f99"/><circle cx="78" cy="17" r="10" fill="#a9a9b3"/><circle cx="78" cy="17" r="5.5" fill="#e8b4b8"/><circle cx="97" cy="31" r="2.8" fill="#17151a"/><circle cx="114" cy="38" r="3" fill="#d98a92"/><path class="muismuts" d="M66 12C66 0 76 -8 88 -8L92 8Z" fill="#d9413a"/><circle class="muismuts" cx="89" cy="-8" r="4.5" fill="#fff8ee"/></svg></button>
     <p class="vangst" id="vangst" role="status" hidden></p>
     <img class="tuinboom links" src="assets/kerstboom.svg" width="300" height="430" loading="lazy" alt="">
     <img class="tuinboom rechts" src="assets/kerstboom.svg" width="300" height="430" loading="lazy" alt="">
     <div class="spel">
-      <h2>Speel met Milou</h2>
-      <p>Zorg goed voor haar en haal zo snel mogelijk 1000 punten. Je tijd is je score.</p>
-      <a class="knop" href="https://www.miloudekat.nl/game/">Start het spel</a>
+      <h2 data-t="spelkop">Speel met Milou</h2>
+      <p data-t="speluitleg">Zorg goed voor haar en haal zo snel mogelijk 1000 punten. Je tijd is je score.</p>
+      <a class="knop" data-t="start" href="https://www.miloudekat.nl/game/">Start het spel</a>
     </div>
     <div class="ranglijst" id="ranglijst" hidden>
-      <h3>🏆 Ranglijst</h3>
-      <p class="uitleg">Wie haalt het snelst 1000 punten?</p>
+      <h3 data-t="ranglijst">🏆 Ranglijst</h3>
+      <p class="uitleg" data-t="snelst">Wie haalt het snelst 1000 punten?</p>
       <ol id="scores"></ol>
-      <p class="leeg" id="leeg" hidden>Nog niemand op de ranglijst. <a href="https://www.miloudekat.nl/game/">Speel het spel</a> en word de eerste!</p>
+      <p class="leeg" id="leeg" hidden><span data-t="leeg1">Nog niemand op de ranglijst.</span> <a data-t="leeg2" href="https://www.miloudekat.nl/game/">Speel het spel</a> <span data-t="leeg3">en word de eerste!</span></p>
     </div>
   </section>
 </main>
 
-<script src="assets/milou.js?v=1.2.1"></script>
+<script src="assets/taal.js?v=1.3.0"></script>
+<script src="assets/milou.js?v=1.3.0"></script>
 </body>
 </html>

@@ -30,6 +30,12 @@ De pagina volgt de klok van de browser: ochtend, dag, avond en nacht. In decembe
 - `?maand=12`: kerst
 - `?uur=12&maand=7`: een zomerse middag
 
+## Nederlands en Engels
+
+De site opent in het Nederlands. Met het vlaggetje linksboven wissel je van taal; de keuze wordt onthouden. Met `?taal=en` achter het adres open je meteen de Engelse versie. De links naar het spel geven de taal mee.
+
+Nederlandse teksten staan in `index.html`, Engelse in `assets/taal.js`.
+
 ## Eenmalig instellen
 
 Vul in deze repo onder **Settings → Secrets and variables → Actions** drie secrets in, met dezelfde waarden als in GameFM:
