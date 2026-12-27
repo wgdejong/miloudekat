@@ -132,6 +132,19 @@ milou.addEventListener('click', () => {
   ren();
 }
 
+// ---------- Knopje naar beneden (rechtop gehouden telefoon en tablet): weg zodra je zelf scrolt ----------
+{
+  const verder = document.getElementById('verder'), over = document.getElementById('over');
+  const kijkOfWeg = () => verder.classList.toggle('weg', scrollY > 40);
+  addEventListener('scroll', kijkOfWeg, { passive: true });
+  kijkOfWeg();
+  verder.addEventListener('click', e => {
+    e.preventDefault();   // geen #over in het adres, anders opent de pagina de volgende keer halverwege
+    over.querySelector('h2').focus({ preventScroll: true });
+    over.scrollIntoView({ behavior: rustig.matches ? 'auto' : 'smooth' });
+  });
+}
+
 // ---------- Sterren (alleen 's nachts zichtbaar) ----------
 for (let i = 0; i < 70; i++) {
   const s = document.createElement('i'), maat = 1.5 + Math.random() ** 3 * 4;

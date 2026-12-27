@@ -33,6 +33,7 @@ const TEKST = {
       speel: 'Play the game',
       aai: 'Pet Milou',
       plaatje: 'Cartoon of Milou: a dark grey, long-haired cat with a pale ruff, tufted ears and grey-green eyes',
+      meer: 'More about Milou',
       wie: 'Who is Milou?',
       over: 'Milou is a Siberian cat, born on 29 June 2024. She has a long, dark grey coat with a pale ruff.',
       vang: 'Catch the mouse',

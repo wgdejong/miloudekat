@@ -23,7 +23,7 @@ Statische site voor de hoofdpagina van https://www.miloudekat.nl. Antwoord in he
 
 ## Bouwen
 - Geen buildstap en geen externe bestanden of fonts. Eigen bestanden met relatieve paden, zodat de site ook op de testsite werkt. Link naar het spel met het volledige adres `https://www.miloudekat.nl/game/`.
-- Moet goed werken op iPhone en desktop.
+- Moet goed werken op iPhone en desktop. Op een rechtop gehouden telefoon vult het dak bewust niet het hele scherm: de muur moet onderaan zichtbaar blijven, zodat je ziet dat je kunt scrollen. Test ook met de balken van Safari (bijvoorbeeld 390x664 en 375x553).
 - Lokaal bekijken: `.claude/launch.json` (naam `website`, poort 8124; het spel gebruikt 8123). Python en Node zijn niet geïnstalleerd.
 - `assets/milou.svg` (lijf) en `assets/milou-staart.svg` worden gemaakt door `tools/milou-tekenen.html`; pas ze niet met de hand aan. De ogen, dichte ogen, boze blik en kerstmuts staan los in `index.html` en gebruiken dezelfde `viewBox`.
 - Dag, nacht en kerst volgen de klok van de browser (`assets/tijd.js`): `data-tijd` op `<html>` is `ochtend`, `dag`, `avond` of `nacht`, en de class `kerst` staat er de hele maand december op. Uitproberen kan met `?uur=21&maand=12` achter het adres.

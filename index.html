@@ -14,8 +14,8 @@
 <meta property="og:image" content="https://www.miloudekat.nl/assets/delen.png">
 <link rel="icon" type="image/png" href="assets/icoon.png">
 <link rel="apple-touch-icon" href="assets/icoon.png">
-<link rel="stylesheet" href="assets/stijl.css?v=1.3.0">
-<script src="assets/tijd.js?v=1.3.0"></script>
+<link rel="stylesheet" href="assets/stijl.css?v=1.4.0">
+<script src="assets/tijd.js?v=1.4.0"></script>
 </head>
 <body>
 
@@ -41,8 +41,8 @@
   <img class="boom" src="assets/kerstboom.svg" width="300" height="430" alt="">
 
   <button class="milou" id="milou" type="button" data-t="aai" data-t-attr="aria-label" aria-label="Aai Milou">
-    <img class="staart" src="assets/milou-staart.svg?v=1.3.0" width="1010" height="670" alt="">
-    <img class="lijf" src="assets/milou.svg?v=1.3.0" width="1010" height="670" data-t="plaatje" data-t-attr="alt" alt="Cartoon van Milou: een donkergrijze, langharige kat met een lichte kraag, pluimpjes in haar oren en groengrijze ogen">
+    <img class="staart" src="assets/milou-staart.svg?v=1.4.0" width="1010" height="670" alt="">
+    <img class="lijf" src="assets/milou.svg?v=1.4.0" width="1010" height="670" data-t="plaatje" data-t-attr="alt" alt="Cartoon van Milou: een donkergrijze, langharige kat met een lichte kraag, pluimpjes in haar oren en groengrijze ogen">
     <!-- zelfde viewBox als milou.svg; los, zodat de ogen kunnen bewegen -->
     <svg class="ogen" viewBox="40 30 1010 670" aria-hidden="true">
       <g class="oog" id="oogL"><ellipse cx="220" cy="262" rx="33" ry="28.5" fill="#b3bd80"/><g class="pupil"><ellipse cx="220" cy="262" rx="15" ry="22" fill="#141216"/><circle cx="229" cy="252" r="7" fill="#fff"/></g></g>
@@ -61,14 +61,15 @@
   </button>
   <div class="pannen" aria-hidden="true"></div>
   <div class="goot" aria-hidden="true"></div>
+  <a class="verder" id="verder" href="#over"><span data-t="meer">Meer over Milou</span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M4 10l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </header>
 
 <main>
-  <section class="muur">
+  <section class="muur" id="over">
     <div class="lampjes" aria-hidden="true"></div>
     <div class="raam">
       <svg class="krans" viewBox="0 0 120 130" aria-hidden="true"><circle cx="60" cy="56" r="40" fill="none" stroke="#256b41" stroke-width="24"/><circle cx="60" cy="56" r="40" fill="none" stroke="#3c9a61" stroke-width="15" stroke-dasharray="9 6"/><g fill="#d9413a"><circle cx="60" cy="16" r="6"/><circle cx="95" cy="37" r="6"/><circle cx="25" cy="37" r="6"/><circle cx="26" cy="78" r="6"/><circle cx="94" cy="78" r="6"/></g><path d="M60 94L30 80V112ZM60 94L90 80V112Z" fill="#d9413a"/><path d="M57 98L42 128L54 124L60 102L66 124L78 128L63 98Z" fill="#b5302c"/><circle cx="60" cy="95" r="8" fill="#e9605a"/></svg>
-      <h2 data-t="wie">Wie is Milou?</h2>
+      <h2 data-t="wie" tabindex="-1">Wie is Milou?</h2>
       <p data-t="over">Milou is een Siberische kat, geboren op 29 juni 2024. Ze heeft een lange, donkergrijze vacht met een lichte kraag.</p>
       <p class="leeftijd" id="leeftijd" hidden></p>
     </div>
@@ -93,7 +94,7 @@
   </section>
 </main>
 
-<script src="assets/taal.js?v=1.3.0"></script>
-<script src="assets/milou.js?v=1.3.0"></script>
+<script src="assets/taal.js?v=1.4.0"></script>
+<script src="assets/milou.js?v=1.4.0"></script>
 </body>
 </html>

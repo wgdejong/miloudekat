@@ -222,9 +222,31 @@ html[lang="nl"] .vlag-nl, html[lang="en"] .vlag-en { display: none; }
 .sneeuw i { position: absolute; top: -14px; border-radius: 50%; background: #fff; box-shadow: 0 0 3px #7f9cc080; animation: val linear infinite; }
 @keyframes val { to { transform: translate(var(--zwaai), calc(100vh + 30px)); } }
 
+/* ---------- telefoon: laten zien dat er meer onder staat ---------- */
+/* het dak vult niet het hele scherm, zodat de muur altijd een stukje in beeld steekt */
+@media (max-width: 599px) and (orientation: portrait) {
+  :root { --kat: min(100vw, 56svh); }
+  .lucht { min-height: min(88svh, 44rem); }
+  .welkom { padding-top: calc(env(safe-area-inset-top) + clamp(1.2rem, 4svh, 3rem)); padding-bottom: .5rem; }
+  h1 { font-size: min(27vw, 14svh); }
+  .welkom p { margin: .6rem 0 1rem; }
+}
+.verder {
+  position: fixed; z-index: 12; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 12px); translate: -50% 0;
+  display: flex; align-items: center; gap: .5em; min-height: 44px; padding: 0 1.1em; border-radius: 999px; white-space: nowrap;
+  background: var(--room); color: var(--inkt); font-size: 1.05rem; font-weight: 800; text-decoration: none; box-shadow: 0 0 0 2px var(--inkt), 0 4px 0 2px var(--inkt);
+  transition: opacity .25s, visibility .25s; animation: wip 1.1s ease-in-out infinite alternate;
+}
+.verder svg { width: 1.1em; height: 1.1em; }
+.verder.weg { opacity: 0; visibility: hidden; }
+#over h2:focus { outline: 0; }
+@keyframes wip { to { transform: translateY(-7px); } }
+/* niet op desktop, niet gekanteld (ligt dan over de speelknop) en niet als "Wie is Milou?" al goed te lezen is */
+@media (min-width: 900px), (orientation: landscape), (max-width: 599px) and (min-height: 830px) { .verder { display: none; } }
+
 @media (prefers-reduced-motion: reduce) {
-  .wolk, .oog, .sterren, .staart, .milou.boos .staart, .milou.slaapt .lijf, .milou.slaapt .ogen, .zzz i, .kerst .lampjes::before, .kerst .lampjes::after { animation: none; }
+  .verder, .wolk, .oog, .sterren, .staart, .milou.boos .staart, .milou.slaapt .lijf, .milou.slaapt .ogen, .zzz i, .kerst .lampjes::before, .kerst .lampjes::after { animation: none; }
   .zzz i { opacity: .9; } .zzz i:nth-child(2) { transform: translate(24px, -24px); } .zzz i:nth-child(3) { transform: translate(50px, -50px); }
   .kerst .sneeuw { display: none; }
-  .pupil, .pupil ellipse, .ballon, .knop, .zon { transition: none; }
+  .pupil, .pupil ellipse, .ballon, .knop, .zon, .verder { transition: none; }
 }
