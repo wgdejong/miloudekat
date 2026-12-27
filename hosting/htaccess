@@ -1,0 +1,9 @@
+# website-miloudekat: hoort bij de repo wgdejong/miloudekat en komt als .htaccess in www
+# Altijd via https. Geldt ook voor de mappen in www zonder eigen regels; www/game en www/test hebben een eigen .htaccess (GameFM).
+# Zet hier geen Content-Security-Policy neer: die zou ook voor het spel kunnen gelden.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>

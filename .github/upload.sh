@@ -32,6 +32,26 @@ if [ -e site/game ]; then
   exit 1
 fi
 
+# Staat er al een .htaccess die niet van ons is, dan blijft die staan en stopt de upload.
+namen=$(lftp <<EOF2
+$start
+cls -1a
+bye
+EOF2
+)
+if grep -qx '\.htaccess' <<<"$namen"; then
+  rm -f oud.htaccess
+  lftp <<EOF2
+$start
+get .htaccess -o oud.htaccess
+bye
+EOF2
+  if ! grep -q '^# website-miloudekat:' oud.htaccess; then
+    echo "::error::In $SFTP_DIR staat een .htaccess die niet van de website is. Die wordt niet overschreven, dus de upload stopt."
+    exit 1
+  fi
+fi
+
 # Eerst de losse bestanden, dan pas de pagina (tijdelijke naam en daarna hernoemen),
 # zodat bezoekers geen halve pagina te zien krijgen.
 lftp <<EOF2
@@ -42,6 +62,9 @@ put site/index.html -o index.html.uploading
 rm -f index.html || echo "Er was nog geen index.html"
 mv index.html.uploading index.html
 put site/version.txt -o version.txt
+put site/.htaccess -o htaccess.uploading
+rm -f .htaccess || echo "Er was nog geen .htaccess"
+mv htaccess.uploading .htaccess
 cls -la
 bye
 EOF2

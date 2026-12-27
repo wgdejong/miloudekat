@@ -74,6 +74,7 @@ jobs:
           mkdir -p site
           cp index.html site/
           cp -r assets site/
+          cp hosting/htaccess site/.htaccess
           echo "$TAG" > site/version.txt
           find site -type f
 
@@ -90,11 +91,12 @@ jobs:
         run: |
           for i in 1 2 3 4 5 6; do
             live=$(curl -fsSL "$SITE_URL/version.txt?nc=$RANDOM" || true)
-            site=nee; spel=nee
+            site=nee; spel=nee; https=nee
             curl -fsSL "$SITE_URL/?nc=$RANDOM" -o live.html && cmp -s live.html index.html && site=ja
             curl -fsSL "$SITE_URL/game/?nc=$RANDOM" -o spel.html && grep -q '<title>Milou' spel.html && spel=ja
-            echo "Versie live: '$live' (verwacht '$TAG'), website goed: $site, spel goed: $spel"
-            [ "$live" = "$TAG" ] && [ "$site" = ja ] && [ "$spel" = ja ] && exit 0
+            [ "$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" "http://www.miloudekat.nl/?taal=en")" = "301 https://www.miloudekat.nl/?taal=en" ] && https=ja
+            echo "Versie live: '$live' (verwacht '$TAG'), website goed: $site, spel goed: $spel, http gaat naar https: $https"
+            [ "$live" = "$TAG" ] && [ "$site" = ja ] && [ "$spel" = ja ] && [ "$https" = ja ] && exit 0
             sleep 5
           done
           echo "::error::De website of het spel werkt niet zoals verwacht op $SITE_URL"
