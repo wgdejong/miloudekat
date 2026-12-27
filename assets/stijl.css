@@ -93,7 +93,7 @@ html[lang="nl"] .vlag-nl, html[lang="en"] .vlag-en { display: none; }
 /* schaduw onder Milou */
 .milou::before { content: ""; position: absolute; left: 12%; right: 20%; bottom: -1%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, #2b253088, transparent); }
 .goot {
-  position: relative; z-index: 2; flex: none; width: 100%; height: 36px;
+  position: relative; z-index: 4; flex: none; width: 100%; height: 36px;
   background: linear-gradient(#e3e8ea 0 7px, #aab3b8 7px, #7d868c 75%, #5f676d);
 }
 
@@ -243,6 +243,15 @@ html[lang="nl"] .vlag-nl, html[lang="en"] .vlag-en { display: none; }
 @keyframes wip { to { transform: translateY(-7px); } }
 /* niet op desktop, niet gekanteld (ligt dan over de speelknop) en niet als "Wie is Milou?" al goed te lezen is */
 @media (min-width: 900px), (orientation: landscape), (max-width: 599px) and (min-height: 830px) { .verder { display: none; } }
+
+/* ---------- het muisje dat over de dakgoot naar beneden duikt (zie milou.js) ---------- */
+/* het vak eindigt onderaan de goot; de goot (z-index 4) valt ervoor, tot het muisje springt */
+.gids { position: absolute; z-index: 3; left: 45%; top: -190px; width: 110px; height: 190px; margin-left: -18px; overflow: hidden; pointer-events: none; visibility: hidden; }
+.gids.actief { visibility: visible; }
+.gids.los { z-index: 5; overflow: visible; }
+.gids svg { position: absolute; left: 18px; bottom: 0; width: 54px; overflow: visible; }
+@media (min-width: 900px) { .gids svg { width: 72px; } }
+[data-tijd="nacht"] .gids { filter: brightness(.8); }
 
 @media (prefers-reduced-motion: reduce) {
   .verder, .wolk, .oog, .sterren, .staart, .milou.boos .staart, .milou.slaapt .lijf, .milou.slaapt .ogen, .zzz i, .kerst .lampjes::before, .kerst .lampjes::after { animation: none; }

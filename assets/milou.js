@@ -145,6 +145,50 @@ milou.addEventListener('click', () => {
   });
 }
 
+// ---------- Een muisje piept boven de dakgoot uit en duikt naar beneden, tot je zelf scrolt ----------
+if (!rustig.matches) {
+  const gids = document.getElementById('gids'), muisje = gids.firstElementChild, goot = document.querySelector('.goot');
+  const raam = document.querySelector('.raam');
+  let wacht, volg, loop;
+  const plan = ms => { clearTimeout(wacht); wacht = setTimeout(duik, ms); };
+  const klaar = () => { clearInterval(volg); gids.classList.remove('actief', 'los'); kijk(innerWidth / 2, innerHeight); };
+  function stop() {
+    if (scrollY <= 40) return;
+    clearTimeout(wacht);
+    removeEventListener('scroll', stop);
+    // al aan het duiken? dan mag hij dat afmaken
+    if (loop && !gids.classList.contains('los')) { loop.cancel(); klaar(); }
+  }
+  async function duik() {
+    // alleen als de dakgoot in beeld is
+    if (document.hidden || goot.getBoundingClientRect().top > innerHeight - 20) return plan(4000);
+    const h = muisje.getBoundingClientRect().height, y = (px, draai = 0) => `translateY(${px}px) rotate(${draai}deg)`;
+    const weg = h + 12, piep = h * .34 - 36, rand = -38;   // de goot is 36px hoog
+    gids.classList.add('actief');
+    volg = setInterval(() => { const b = muisje.getBoundingClientRect(); kijk(b.left + b.width / 2, b.top + 10); }, 60);
+    try {
+      loop = muisje.animate([
+        { transform: y(weg), easing: 'ease-out' }, { transform: y(piep), offset: .12 },
+        { transform: y(piep), offset: .3 }, { transform: y(piep, -9), offset: .36 }, { transform: y(piep, -9), offset: .5 },
+        { transform: y(piep, 9), offset: .58 }, { transform: y(piep, 9), offset: .72 }, { transform: y(piep), offset: .78 },
+        { transform: y(piep + 9), offset: .86, easing: 'ease-out' }, { transform: y(rand) }], { duration: 2800, fill: 'both' });
+      await loop.finished;
+      gids.classList.add('los');
+      const duikvlucht = muisje.animate([
+        { transform: y(rand), easing: 'ease-out' }, { transform: y(rand - 24, 60), offset: .3, easing: 'ease-in' },
+        { transform: y(raam.offsetTop + h + 30, 180) }], { duration: 950, fill: 'both' });
+      loop.cancel();
+      loop = duikvlucht;
+      await loop.finished;
+      loop.cancel();
+    } catch { return; }   // afgebroken door scrollen
+    klaar();
+    if (scrollY <= 40) plan(12000);
+  }
+  addEventListener('scroll', stop, { passive: true });
+  if (scrollY <= 40) plan(2500);
+}
+
 // ---------- Sterren (alleen 's nachts zichtbaar) ----------
 for (let i = 0; i < 70; i++) {
   const s = document.createElement('i'), maat = 1.5 + Math.random() ** 3 * 4;
