@@ -27,7 +27,7 @@ const TEKST = {
     muizen: n => `🐭 ${n} ${n === 1 ? 'mouse' : 'mice'} caught`,
     // vaste teksten in index.html, per data-t
     pagina: {
-      titel: 'Milou the cat',
+      titel: 'Milou the cat – a Siberian cat with her own game',
       omschrijving: 'This is Milou, a dark grey, long-haired Siberian cat. Play her very own game too.',
       groet: 'A Siberian cat with her own game.',
       speel: 'Play the game',
@@ -65,10 +65,14 @@ let t = TEKST[taal];
     const attr = el.dataset.tAttr;
     return { el, attr, sleutel: el.dataset.t, nl: attr ? el.getAttribute(attr) : el.textContent };
   });
+  // het vaste adres voor zoekmachines, ook als de pagina zonder www of op de testsite open staat
+  const vast = document.head.appendChild(document.createElement('link'));
+  vast.rel = 'canonical';
   function zetTaal(nieuw) {
     taal = nieuw;
     t = TEKST[taal];
     document.documentElement.lang = taal;
+    vast.href = 'https://www.miloudekat.nl/' + (taal === 'en' ? '?taal=en' : '');
     document.getElementById('taalknop').lang = taal === 'nl' ? 'en' : 'nl';
     for (const { el, attr, sleutel, nl } of delen) {
       const tekst = taal === 'nl' ? nl : t.pagina[sleutel];

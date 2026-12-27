@@ -61,6 +61,8 @@ mput -O assets site/assets/*
 put site/index.html -o index.html.uploading
 rm -f index.html || echo "Er was nog geen index.html"
 mv index.html.uploading index.html
+put site/robots.txt -o robots.txt
+put site/sitemap.xml -o sitemap.xml
 put site/version.txt -o version.txt
 put site/.htaccess -o htaccess.uploading
 rm -f .htaccess || echo "Er was nog geen .htaccess"

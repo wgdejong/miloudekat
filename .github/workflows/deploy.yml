@@ -72,7 +72,7 @@ jobs:
         if: env.TAG != ''
         run: |
           mkdir -p site
-          cp index.html site/
+          cp index.html robots.txt sitemap.xml site/
           cp -r assets site/
           cp hosting/htaccess site/.htaccess
           echo "$TAG" > site/version.txt
